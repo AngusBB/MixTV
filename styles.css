@@ -87,7 +87,7 @@ h2 { margin-bottom: 0; font: 500 clamp(2.2rem, 4vw, 3.65rem)/1.02 Georgia, "Time
 .section-lede { max-width: 700px; margin: 0; color: var(--muted); font-size: 1.08rem; }
 .problem-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 30px; }
 .problem-card, .method-card, .full-table-card, .explorer, .theory-card { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
-.problem-card, .method-card { min-width: 0; }
+.problem-card, .method-card { width: 100%; min-width: 0; overflow: hidden; }
 .problem-card { padding: 36px; background: var(--blue-deep); color: #fff; }
 .problem-card .eyebrow { color: #a9c4ff; }
 .problem-card h3, .method-card h3, .theory-card h3 { margin-bottom: 14px; font-size: 1.33rem; letter-spacing: -.025em; line-height: 1.25; }
