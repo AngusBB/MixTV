@@ -1,221 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>An Improved Variational Method for Image Denoising</title>
-
-  <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8f9fb;
-      color: #222;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 64px 24px;
-    }
-
-    .paper-card {
-      background: white;
-      padding: 48px;
-      border-radius: 20px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 2.4rem;
-      line-height: 1.25;
-      margin-bottom: 24px;
-      color: #111;
-    }
-
-    .authors {
-      font-size: 1.05rem;
-      margin-bottom: 16px;
-    }
-
-    .authors span {
-      white-space: nowrap;
-    }
-
-    .affiliations {
-      font-size: 0.95rem;
-      color: #555;
-      margin-bottom: 12px;
-    }
-
-    .note {
-      font-size: 0.9rem;
-      color: #777;
-      margin-bottom: 32px;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      border: 1px solid #222;
-      color: #222;
-      transition: 0.2s;
-    }
-
-    .button.primary {
-      background: #222;
-      color: white;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-    }
-
-    section {
-      margin-top: 48px;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 8px;
-    }
-
-    .placeholder {
-      color: #777;
-      font-style: italic;
-    }
-
-    pre {
-      background: #f1f3f5;
-      padding: 20px;
-      border-radius: 12px;
-      overflow-x: auto;
-      text-align: left;
-    }
-
-    code {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      margin-top: 64px;
-      text-align: center;
-      color: #888;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 40px 16px;
-      }
-
-      .paper-card {
-        padding: 32px 20px;
-      }
-
-      h1 {
-        font-size: 1.8rem;
-      }
-
-      .authors {
-        font-size: 1rem;
-      }
-
-      .affiliations {
-        font-size: 0.9rem;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project page for MixTV, a mixed-norm variational model for image denoising with robust performance across sparse, dense, and mixed noise.">
+  <meta name="theme-color" content="#173f8f">
+  <meta property="og:title" content="An Improved Variational Method for Image Denoising">
+  <meta property="og:description" content="MixTV combines total variation with L1 and L2 data fidelity for robust image denoising.">
+  <meta property="og:type" content="website">
+  <title>MixTV — An Improved Variational Method for Image Denoising</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
 
 <body>
-  <div class="container">
-    <div class="paper-card">
-      <h1>
-        An Improved Variational Method for<br />
-        Image Denoising
-      </h1>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-      <div class="authors">
-        <span>Jing-En Huang<sup>1,*</sup></span>,
-        <span>Jia-Wei Liao<sup>2,*</sup></span>,
-        <span>Ku-Te Lin<sup>3,*</sup></span>,
-        <span>Yu-Ju Tsai<sup>1,*</sup></span>,
-        <span>Mei-Heng Yueh<sup>4,†</sup></span>
-      </div>
-
-      <div class="affiliations">
-        <sup>1</sup>National Yang Ming Chiao Tung University &nbsp;&nbsp;
-        <sup>2</sup>National Taiwan University<br />
-        <sup>3</sup>National Central University &nbsp;&nbsp;
-        <sup>4</sup>National Taiwan Normal University
-      </div>
-
-      <div class="note">
-        * Equal contribution, † Corresponding author
-      </div>
-
-      <div class="buttons">
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="MixTV home">
+        <span>MixTV</span>
+      </a>
+      <div class="nav-links">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#experiments">Explorer</a>
+        <a href="#citation">Citation</a>
         <a class="button primary" href="paper.pdf">Paper</a>
-        <a class="button" href="https://arxiv.org/abs/2410.02587" target="_blank" rel="noopener noreferrer">arXiv</a>
-        <a class="button" href="#">Code</a>
-        <a class="button" href="#bibtex">BibTeX</a>
       </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid shell">
+        <div>
+          <p class="eyebrow">AVSS 2026 · Image restoration</p>
+          <h1>An Improved Variational Method for <span class="title-accent">Image Denoising</span></h1>
+
+          <p class="authors">
+            <span>Jing-En Huang<sup>1,*</sup></span>,
+            <span>Jia-Wei Liao<sup>2,*</sup></span>,
+            <span>Ku-Te Lin<sup>3,*</sup></span>,
+            <span>Yu-Ju Tsai<sup>1,*</sup></span>,
+            <span>Mei-Heng Yueh<sup>4,†</sup></span>
+          </p>
+          <p class="affiliations">
+            <sup>1</sup>National Yang Ming Chiao Tung University ·
+            <sup>2</sup>National Taiwan University ·
+            <sup>3</sup>National Central University ·
+            <sup>4</sup>National Taiwan Normal University
+          </p>
+          <p class="author-note">* Equal contribution · † Corresponding author</p>
+
+          <p class="hero-summary">
+            MixTV unifies total variation with <strong>L1</strong> and <strong>L2</strong> data fidelity, preserving edges while remaining robust to sparse, dense, and mixed noise—without training data.
+          </p>
+
+          <div class="button-row" aria-label="Project resources">
+            <a class="button primary" href="paper.pdf">Read paper</a>
+            <a class="button" href="supplementary_material.pdf">Supplement</a>
+            <a class="button" href="poster.pdf">Poster</a>
+            <a class="button" href="https://arxiv.org/abs/2410.02587" target="_blank" rel="noopener noreferrer">arXiv</a>
+            <a class="button subtle" href="https://github.com/Jing-En-Huang/An-Improved-Variational-Method-for-Image-Denoising" target="_blank" rel="noopener noreferrer">Results repository ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad section-white" id="method">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">The idea</p><h2>One model for mixed noise.</h2></div>
+          <p class="section-lede">Classical fidelity terms are often tailored to a single noise family. MixTV combines their complementary strengths in one strictly convex variational objective, then solves it efficiently with split Bregman iteration.</p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card">
+            <p class="eyebrow">Why mixed fidelity?</p>
+            <h3>Real corruption rarely follows one clean distribution.</h3>
+            <p>Sensors, transmission, and post-processing can introduce both impulsive and distributed errors into the same image.</p>
+            <div class="noise-pair">
+              <div class="noise-type"><strong>Sparse noise</strong><span>Impulse-like outliers are handled robustly by L1 fidelity.</span></div>
+              <div class="noise-type"><strong>Dense noise</strong><span>Distributed perturbations are modeled effectively by L2 fidelity.</span></div>
+            </div>
+          </article>
+
+          <article class="method-card">
+            <p class="eyebrow">MixTV objective</p>
+            <h3>Edge-aware regularization meets dual data fidelity.</h3>
+            <div class="equation" role="img" aria-label="u star minimizes anisotropic total variation plus mu times L1 data fidelity plus alpha times squared L2 data fidelity">
+              u* = arg min<sub>u</sub> { ‖D<sub>x</sub>u‖<sub>1</sub> + ‖D<sub>y</sub>u‖<sub>1</sub> + μ‖u − f‖<sub>1</sub> + α‖u − f‖<sub>2</sub><sup>2</sup> }
+            </div>
+            <div class="term-grid">
+              <div class="term"><strong>Anisotropic TV</strong><span>Suppresses oscillations while retaining sharp image structures.</span></div>
+              <div class="term"><strong>L1 fidelity</strong><span>Limits the influence of sparse, high-magnitude outliers.</span></div>
+              <div class="term"><strong>L2 fidelity</strong><span>Stabilizes recovery under dense perturbations and ensures strict convexity.</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="algorithm" aria-label="Split Bregman workflow">
+          <article class="step"><span class="step-number">Step 01</span><strong>Split variables</strong><p>Decouple spatial gradients and the nonsmooth fidelity term with auxiliary variables.</p></article>
+          <article class="step"><span class="step-number">Step 02</span><strong>Solve for u</strong><p>Update the image through a structured linear system formed by the difference operators.</p></article>
+          <article class="step"><span class="step-number">Step 03</span><strong>Shrink</strong><p>Apply componentwise soft thresholding to the split gradient and fidelity variables.</p></article>
+          <article class="step"><span class="step-number">Step 04</span><strong>Bregman update</strong><p>Update the residual variables and repeat until the stopping tolerance is met.</p></article>
+        </div>
+
+        <div class="theory-row">
+          <article class="theory-card"><span class="theory-label">Guarantee 01</span><h3>Unique minimizer</h3><p>The positive quadratic fidelity term makes the objective strictly convex, so the denoised solution is unique.</p></article>
+          <article class="theory-card"><span class="theory-label">Guarantee 02</span><h3>Convergent iteration</h3><p>The supplementary analysis establishes vanishing residuals, bounded iterates, and convergence of the split Bregman scheme.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="results">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Quantitative evaluation</p><h2>Consistent across noise types.</h2></div>
+          <p class="section-lede">Experiments use four 250 × 250 benchmark images and 25 single or ordered mixed-noise settings. Performance is measured by PPS = PSNR × SSIM; higher is better.</p>
+        </div>
+
+        <article class="full-table-card">
+          <div class="table-heading">
+            <div>
+              <p class="card-kicker">Table I</p>
+              <h3 class="card-title">PPS comparison of image denoising methods</h3>
+            </div>
+            <p class="card-note">Scores are averaged over the four benchmark images. Higher is better.</p>
+          </div>
+          <div class="full-table-wrap" tabindex="0" aria-label="Scrollable complete PPS results table">
+            <table class="full-results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Noise type</th>
+                  <th scope="col">Noisy</th>
+                  <th scope="col">1-norm</th>
+                  <th scope="col">Isotropic</th>
+                  <th scope="col">Anisotropic</th>
+                  <th scope="col">1-norm<br>+ Isotropic</th>
+                  <th scope="col">1-norm<br>+ Anisotropic</th>
+                  <th scope="col">Isotropic<br>+ 1-norm</th>
+                  <th scope="col">Anisotropic<br>+ 1-norm</th>
+                  <th scope="col">DnCNN</th>
+                  <th class="ours" scope="col">MixTV<br>(Ours)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Gaussian</td><td>16.16</td><td>19.41</td><td>9.00</td><td>8.53</td><td>9.21</td><td>8.74</td><td>8.99</td><td>8.53</td><td class="best-score">21.87</td><td class="ours">21.15</td></tr>
+                <tr><td>S&amp;P</td><td>11.58</td><td>20.48</td><td>9.03</td><td>8.54</td><td>6.52</td><td>9.12</td><td>9.02</td><td>8.54</td><td>15.86</td><td class="ours best-score">22.84</td></tr>
+                <tr><td>Poisson</td><td>26.33</td><td>22.51</td><td>9.60</td><td>9.04</td><td>9.54</td><td>9.03</td><td>9.59</td><td>9.04</td><td class="best-score">28.21</td><td class="ours">24.86</td></tr>
+                <tr><td>speckle</td><td>14.44</td><td>17.52</td><td>9.09</td><td>8.56</td><td>9.08</td><td>8.62</td><td>9.08</td><td>8.55</td><td class="best-score">21.07</td><td class="ours">19.42</td></tr>
+                <tr><td>uniform</td><td>11.00</td><td>18.66</td><td>8.49</td><td>8.04</td><td>6.46</td><td>9.03</td><td>8.48</td><td>8.04</td><td>16.81</td><td class="ours best-score">21.67</td></tr>
+                <tr><td>Gaussian + S&amp;P</td><td>9.53</td><td>18.04</td><td>8.51</td><td>8.06</td><td>9.18</td><td>8.71</td><td>8.50</td><td>8.06</td><td>16.36</td><td class="ours best-score">19.29</td></tr>
+                <tr><td>Gaussian + Poisson</td><td>15.10</td><td>18.88</td><td>8.92</td><td>8.45</td><td>9.11</td><td>8.64</td><td>8.91</td><td>8.44</td><td class="best-score">21.15</td><td class="ours">20.51</td></tr>
+                <tr><td>Gaussian + speckle</td><td>10.80</td><td>15.96</td><td>8.47</td><td>8.03</td><td>8.66</td><td>8.24</td><td>8.46</td><td>8.03</td><td class="best-score">18.11</td><td class="ours">17.39</td></tr>
+                <tr><td>Gaussian + uniform</td><td>9.03</td><td>15.79</td><td>7.99</td><td>7.59</td><td>8.78</td><td>8.37</td><td>7.99</td><td>7.59</td><td>15.92</td><td class="ours best-score">17.61</td></tr>
+                <tr><td>S&amp;P + Gaussian</td><td>9.87</td><td>17.93</td><td>8.49</td><td>8.05</td><td>9.12</td><td>8.67</td><td>8.48</td><td>8.05</td><td>16.60</td><td class="ours best-score">19.17</td></tr>
+                <tr><td>S&amp;P + Poisson</td><td>11.23</td><td>19.82</td><td>8.92</td><td>8.45</td><td>9.51</td><td>8.99</td><td>8.92</td><td>8.45</td><td>16.62</td><td class="ours best-score">21.94</td></tr>
+                <tr><td>S&amp;P + speckle</td><td>9.11</td><td>16.64</td><td>8.46</td><td>8.02</td><td>9.00</td><td>8.54</td><td>8.45</td><td>8.02</td><td>15.91</td><td class="ours best-score">18.18</td></tr>
+                <tr><td>S&amp;P + uniform</td><td>7.73</td><td>17.48</td><td>7.99</td><td>7.59</td><td>6.46</td><td>9.00</td><td>7.99</td><td>7.59</td><td>14.51</td><td class="ours best-score">20.12</td></tr>
+                <tr><td>Poisson + Gaussian</td><td>15.04</td><td>18.80</td><td>8.93</td><td>8.46</td><td>9.12</td><td>8.65</td><td>8.92</td><td>8.46</td><td class="best-score">21.16</td><td class="ours">20.41</td></tr>
+                <tr><td>Poisson + S&amp;P</td><td>11.06</td><td>19.71</td><td>8.94</td><td>8.46</td><td>9.52</td><td>9.00</td><td>8.93</td><td>8.46</td><td>16.57</td><td class="ours best-score">21.99</td></tr>
+                <tr><td>Poisson + speckle</td><td>13.71</td><td>17.08</td><td>9.01</td><td>8.50</td><td>8.98</td><td>8.53</td><td>9.00</td><td>8.49</td><td class="best-score">20.49</td><td class="ours">18.88</td></tr>
+                <tr><td>Poisson + uniform</td><td>10.49</td><td>17.94</td><td>8.40</td><td>7.96</td><td>9.36</td><td>8.86</td><td>8.40</td><td>7.96</td><td>16.81</td><td class="ours best-score">20.71</td></tr>
+                <tr><td>speckle + Gaussian</td><td>10.88</td><td>16.04</td><td>8.44</td><td>8.00</td><td>8.65</td><td>8.23</td><td>8.43</td><td>8.00</td><td class="best-score">18.01</td><td class="ours">17.44</td></tr>
+                <tr><td>speckle + S&amp;P</td><td>8.82</td><td>16.71</td><td>8.48</td><td>8.04</td><td>9.04</td><td>8.59</td><td>8.47</td><td>8.04</td><td>15.60</td><td class="ours best-score">18.23</td></tr>
+                <tr><td>speckle + Poisson</td><td>13.90</td><td>17.15</td><td>8.96</td><td>8.44</td><td>8.92</td><td>8.47</td><td>8.96</td><td>8.44</td><td class="best-score">20.45</td><td class="ours">18.94</td></tr>
+                <tr><td>speckle + uniform</td><td>8.37</td><td>15.40</td><td>7.95</td><td>7.55</td><td>8.71</td><td>8.28</td><td>7.95</td><td>7.55</td><td>15.36</td><td class="ours best-score">17.09</td></tr>
+                <tr><td>uniform + Gaussian</td><td>9.01</td><td>15.88</td><td>8.01</td><td>7.60</td><td>8.81</td><td>8.40</td><td>8.00</td><td>7.60</td><td>15.90</td><td class="ours best-score">17.65</td></tr>
+                <tr><td>uniform + S&amp;P</td><td>7.64</td><td>17.55</td><td>8.01</td><td>7.60</td><td>6.47</td><td>9.01</td><td>8.00</td><td>7.60</td><td>14.49</td><td class="ours best-score">20.20</td></tr>
+                <tr><td>uniform + Poisson</td><td>10.49</td><td>18.05</td><td>8.39</td><td>7.95</td><td>9.36</td><td>8.86</td><td>8.38</td><td>7.95</td><td>16.79</td><td class="ours best-score">20.72</td></tr>
+                <tr><td>uniform + speckle</td><td>8.33</td><td>15.40</td><td>7.96</td><td>7.57</td><td>8.71</td><td>8.29</td><td>7.95</td><td>7.57</td><td>15.30</td><td class="ours best-score">17.09</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div id="experiments">
+          <div class="section-heading">
+            <div><p class="eyebrow">Full experiment explorer</p><h2>Inspect every comparison.</h2></div>
+            <p class="section-lede">Choose a benchmark and noise process to compare the noisy input, seven established variational baselines, and the proposed mixed-norm model. Noise combinations use “+” consistently with Table I.</p>
+          </div>
+
+          <div class="explorer">
+            <div class="explorer-toolbar">
+              <div>
+                <span class="control-label">Benchmark image</span>
+                <div class="benchmark-tabs" role="tablist" aria-label="Benchmark image">
+                  <button class="benchmark-tab" type="button" role="tab" data-benchmark="dog" aria-selected="true">Dog</button>
+                  <button class="benchmark-tab" type="button" role="tab" data-benchmark="painting" aria-selected="false">Painting</button>
+                  <button class="benchmark-tab" type="button" role="tab" data-benchmark="mosaic" aria-selected="false">Mosaic</button>
+                  <button class="benchmark-tab" type="button" role="tab" data-benchmark="cameraman" aria-selected="false">Cameraman</button>
+                </div>
+              </div>
+              <div>
+                <label class="control-label" for="noise-select">Noise setting</label>
+                <select class="noise-select" id="noise-select"></select>
+                <div class="noise-chips" id="noise-chips" aria-label="Quick noise selection"></div>
+              </div>
+            </div>
+
+            <div class="result-stage" aria-live="polite">
+              <div class="result-meta">
+                <div><h3 id="result-title">Dog · Salt &amp; pepper + Poisson</h3><p class="result-kicker" id="result-kicker">Experiment 11 of 25</p></div>
+                <div class="result-actions" aria-label="Result navigation">
+                  <button class="icon-button" id="previous-result" type="button" aria-label="Previous noise setting">←</button>
+                  <button class="icon-button" id="next-result" type="button" aria-label="Next noise setting">→</button>
+                </div>
+              </div>
+              <a class="result-image-link" id="result-link" href="assets/experiments/dog-salt-pepper-poisson.webp" target="_blank" rel="noopener noreferrer">
+                <img class="result-image" id="result-image" src="assets/experiments/dog-salt-pepper-poisson.webp" width="2400" height="1238" alt="Denoising comparison on the dog benchmark with salt-and-pepper plus Poisson noise">
+              </a>
+              <p class="result-caption"><span>Panels: original, noisy input, seven variational baselines, and the proposed mixed-norm model.</span><a id="open-result" href="assets/experiments/dog-salt-pepper-poisson.webp" target="_blank" rel="noopener noreferrer">Open large image ↗</a></p>
+            </div>
+
+            <details class="gallery-details" id="gallery-details">
+              <summary id="gallery-summary">View all 25 Dog results</summary>
+              <div class="gallery-grid" id="gallery-grid"></div>
+            </details>
+          </div>
+
+          <div class="benchmarks" aria-label="Benchmark images">
+            <figure class="benchmark-card"><img src="assets/benchmarks/dog.png" width="250" height="250" loading="lazy" alt="Dog benchmark image"><figcaption>Dog</figcaption></figure>
+            <figure class="benchmark-card"><img src="assets/benchmarks/painting.png" width="250" height="250" loading="lazy" alt="Painting benchmark image"><figcaption>Painting</figcaption></figure>
+            <figure class="benchmark-card"><img src="assets/benchmarks/mosaic.png" width="250" height="250" loading="lazy" alt="Mosaic benchmark image"><figcaption>Mosaic</figcaption></figure>
+            <figure class="benchmark-card"><img src="assets/benchmarks/cameraman.png" width="250" height="250" loading="lazy" alt="Cameraman benchmark image"><figcaption>Cameraman</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad section-white" id="citation">
+      <div class="citation-layout shell">
+        <div class="citation-copy">
+          <p class="eyebrow">Citation</p><h2>Build on MixTV.</h2>
+          <p>If this work supports your research, please cite the paper and link back to this project page.</p>
+          <div class="button-row">
+            <a class="button" href="https://arxiv.org/abs/2410.02587" target="_blank" rel="noopener noreferrer">View on arXiv ↗</a>
+            <a class="button" href="https://github.com/Jing-En-Huang/An-Improved-Variational-Method-for-Image-Denoising" target="_blank" rel="noopener noreferrer">Result files ↗</a>
+          </div>
+        </div>
+        <div class="citation-card">
+          <div class="citation-bar"><span>BibTeX</span><button class="copy-button" id="copy-citation" type="button">Copy</button></div>
+          <pre id="bibtex">@article{huang2024improved,
+  title   = {An Improved Variational Method for Image Denoising},
+  author  = {Huang, Jing-En and Liao, Jia-Wei and Lin, Ku-Te and
+             Tsai, Yu-Ju and Yueh, Mei-Heng},
+  journal = {arXiv preprint arXiv:2410.02587},
+  year    = {2024}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid shell">
+      <p>Supported by the National Center for Theoretical Sciences and the National Science and Technology Council, Taiwan, under grant NSTC-113-2115-M-003-012-MY2. Project page for “An Improved Variational Method for Image Denoising.”</p>
+      <div class="footer-links"><a href="paper.pdf">Paper</a><a href="supplementary_material.pdf">Supplement</a><a href="#top">Back to top ↑</a></div>
     </div>
-
-    <section>
-      <h2>Abstract</h2>
-      <p class="placeholder">
-        Add your abstract here.
-      </p>
-    </section>
-
-    <section>
-      <h2>Overview</h2>
-      <p class="placeholder">
-        Add a short overview of the proposed variational method and its application to image denoising.
-      </p>
-    </section>
-
-    <section>
-      <h2>Results</h2>
-      <p class="placeholder">
-        Add qualitative or quantitative denoising results here.
-      </p>
-    </section>
-
-    <section id="bibtex">
-      <h2>BibTeX</h2>
-      <pre><code>@article{huang2026improved,
-  title={An Improved Variational Method for Image Denoising},
-  author={Huang, Jing-En and Liao, Jia-Wei and Lin, Ku-Te and Tsai, Yu-Ju and Yueh, Mei-Heng},
-  year={2026}
-}</code></pre>
-    </section>
-
-    <footer>
-      © 2026 An Improved Variational Method for Image Denoising
-    </footer>
-  </div>
+  </footer>
 </body>
 </html>
-```
-
